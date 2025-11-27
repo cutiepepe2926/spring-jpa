@@ -40,7 +40,9 @@ public class MemoCustomRepositoryImpl implements MemoCustomRepository {
         //실행결과는 Query 또는 TypeQuery로 받을 수 있음
 
         TypedQuery<Memo> query = em.createQuery(sql,Memo.class);
+        //결과가 한향이라면, getSingleResult로 받음
         List<Memo> list = query.getResultList();
+
         return list;
     }
 
