@@ -2,8 +2,6 @@ package com.example.demo.jpa;
 
 import com.example.demo.entity.Memo;
 import com.example.demo.repository.MemoRepository;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

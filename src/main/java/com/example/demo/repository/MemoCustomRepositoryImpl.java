@@ -1,6 +1,8 @@
 package com.example.demo.repository;
 
 import com.example.demo.entity.Memo;
+import com.example.demo.entity.QMemo;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
@@ -14,6 +16,23 @@ public class MemoCustomRepositoryImpl implements MemoCustomRepository {
     @PersistenceContext
     private EntityManager em;
 
+    //쿼리 DSL을 사용하기 위한 팩토리
+    private JPAQueryFactory jqf;
+
+    // 생성자 지정
+    public MemoCustomRepositoryImpl(EntityManager em) {
+        this.jqf = new JPAQueryFactory(em);
+    }
+
+
+    public Memo dslSelet() {
+
+        QMemo memo = QMemo.memo; //QueryDSL을 자바 sql문을 쓰기 위한 클래스
+
+        jqf.selectFrom(memo);
+
+        return null;
+    }
 
     @Override
     public int updateTest(String writer, String text) {
@@ -46,4 +65,30 @@ public class MemoCustomRepositoryImpl implements MemoCustomRepository {
         return list;
     }
 
+    // 두 개 이상의 엔티티를 선택적으로 가지고 나올 때 Object[] 타입으로 처리
+    @Override
+    public List<Object[]> mtoJoin2(long id) {
+
+        String sql = "select m, x from Memo m inner join m.member x where m.id = :id";
+
+        TypedQuery<Object[]> query = em.createQuery(sql,Object[].class);
+        query.setParameter("id", id);
+
+        List<Object[]> r = query.getResultList(); // 한 행에 대한 조회
+
+        return r;
+    }
+
+    @Override
+    public List<Object[]> mtoJoin3(String name) {
+
+        TypedQuery<Object[]> result = em.createQuery(
+                "SELECT m, x FROM Memo m JOIN Member x ON m.writer = x.name "
+                        + "where x.name = :name"
+                , Object[].class);
+
+        result.setParameter("name", name);
+
+        return result.getResultList();
+    }
 }

@@ -8,13 +8,15 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.data.repository.query.Param;
 import org.w3c.dom.stylesheets.LinkStyle;
 
 // JPARepository<엔티티, 엔티티타입>
 public interface MemoRepository
-        extends JpaRepository<Memo, Long>, MemoCustomRepository {
+        extends JpaRepository<Memo, Long>, MemoCustomRepository, QuerydslPredicateExecutor<Memo> {
         // 커스텀 레포지토리도 상속해줘야 함.
+    //쿼리DLS 추가 사용 명시 
 
     //  쿼리메서드 - 메서드 이름을 보고 JPA가 SQL을 실행시킴
     List<Memo> findByIdBetween(Long start, Long end);

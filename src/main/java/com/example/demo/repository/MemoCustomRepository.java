@@ -13,6 +13,12 @@ public interface MemoCustomRepository {
     int updateTest(String writer, String text);
 
     //JPQL 조인
-    List<Memo> mtoJoin1();
+    List<Memo> mtoJoin1(); //조인
+    List<Object[]> mtoJoin2(long id); //두개 이상의 엔티티 받기
+    List<Object[]> mtoJoin3(String name);
+    //List<Memo> mtoJoin4(String name); //페치
+    
+    //쿼리DSL
+    //Memo dslSelect(); //기본 구문
 
 }
